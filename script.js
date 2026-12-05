@@ -53,7 +53,6 @@ function attachThumbnailFallbacks(scope) {
     image.removeAttribute('data-fallback');
   }, { once: true }));
 }
-
 // Mobile browsers can defer autoplay until the video is ready or the page
 // returns to the foreground. Retry then, and after a user gesture if required.
 const heroVideo = document.querySelector('.hero-video');
@@ -257,19 +256,4 @@ if (dockLinks.length) {
     const section = document.querySelector(link.hash);
     if (section) dockObserver.observe(section);
   });
-}
-
-const pageLoader = document.querySelector('#page-loader');
-if (pageLoader) {
-  let loaderDismissed = false;
-  const dismissLoader = () => {
-    if (loaderDismissed) return;
-    loaderDismissed = true;
-    pageLoader.classList.add('is-hidden');
-    pageLoader.setAttribute('aria-hidden', 'true');
-  };
-  const showPage = () => window.setTimeout(dismissLoader, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1250);
-  if (document.readyState === 'complete') showPage();
-  else window.addEventListener('load', showPage, { once: true });
-  window.setTimeout(dismissLoader, 2400);
 }
